@@ -2,7 +2,7 @@
 
 ## **Project Description**
 
-SyncSolve is a real-time collaborative coding platform that enables teams to solve programming challenges together. Users can work simultaneously on coding problems with features like live code synchronization, team management, and AI-powered assistance. The platform emphasizes scalability, real-time collaboration, and test-driven development with a secure Node.js backend and responsive React frontend.
+SyncSolve is a real-time collaborative coding platform that enables teams to solve programming challenges together. Users can work simultaneously on coding problems with features like live code synchronization, team management, and AI-powered assistance. It has a Node.js backend with a PostgreSQL database and Redis caching, and a React frontend.
 
 ---
 
@@ -114,11 +114,11 @@ SyncSolve is a real-time collaborative coding platform that enables teams to sol
 - **React.js**: UI framework
 - **Material-UI**: Component library
 - **Monaco Editor**: Code editor
+- **WebRTC**: Voice calls
 - **Socket.IO Client**: Real-time features
 - **Axios**: HTTP client
 - **React Router DOM**: Navigation
 - **Tailwind CSS**: Utility styling
-- **Recharts**: Data visualization
 
 ### **Backend**
 - **Express.js**: Web framework
@@ -126,6 +126,7 @@ SyncSolve is a real-time collaborative coding platform that enables teams to sol
 - **Socket.IO**: Real-time communication
 - **JWT**: Authentication
 - **Bcrypt**: Password hashing
+- **Redis**: Caching
 - **Judge0 API**: Code execution
 - **OpenAI API**: AI assistance
 
@@ -133,12 +134,12 @@ SyncSolve is a real-time collaborative coding platform that enables teams to sol
 
 ## **How to Start**
 
-Follow these steps to set up and run the project:
+You need Node.js, PostgreSQL, and Redis, plus a [Judge0 key from RapidAPI](https://rapidapi.com/judge0-official/api/judge0-ce) and an OpenAI API key. Create a PostgreSQL database with the tables listed above before you start.
 
 ### **Backend Setup**
 1. Navigate to backend directory:
    ```bash
-   cd backend
+   cd project/back
    npm install
    ```
 
@@ -148,8 +149,14 @@ Follow these steps to set up and run the project:
    DB_NAME=your_db_name
    DB_USER=your_db_user
    DB_PASSWORD=your_db_password
+   DB_HOST=localhost
+   DB_PORT=5432
+   DB_DIALECT=postgres
+   REDIS_URL=redis://localhost:6379
+   PORT=3001
    JWT_SECRET=your_jwt_secret
    OPENAI_API_KEY=your_openai_key
+   RAPIDAPI_KEY=your_judge0_rapidapi_key
    ```
 
 3. Start the server:
@@ -160,7 +167,7 @@ Follow these steps to set up and run the project:
 ### **Frontend Setup**
 1. Navigate to frontend directory:
    ```bash
-   cd frontend
+   cd project/front
    npm install
    ```
 
@@ -169,7 +176,7 @@ Follow these steps to set up and run the project:
    npm start
    ```
 
-Access the application at `http://localhost:3000`
+Open the app at `http://localhost:3000`. The frontend expects the backend at `http://localhost:3001`.
 
 ---
 
